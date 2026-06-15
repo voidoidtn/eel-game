@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Animal Game</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f0f8ff;
+    padding:30px;
+}
+
+h1{
+    color:#333;
+}
+
+#question{
+    font-size:32px;
+    margin:30px;
+}
+
+.card{
+    display:inline-block;
+    font-size:60px;
+    margin:20px;
+    padding:20px;
+    border:3px solid #ccc;
+    border-radius:20px;
+    cursor:pointer;
+    background:white;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:scale(1.1);
+}
+
+#result{
+    font-size:36px;
+    margin-top:30px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Animal Game</h1>
+
+<div id="question"></div>
+
+<div class="card" onclick="check('cat')">🐱<br>Cat</div>
+<div class="card" onclick="check('dog')">🐶<br>Dog</div>
+<div class="card" onclick="check('bird')">🐦<br>Bird</div>
+
+<div id="result"></div>
+
+<script>
+
+const animals = ['cat','dog','bird'];
+
+let answer = '';
+
+function newQuestion(){
+    answer = animals[Math.floor(Math.random()*animals.length)];
+    document.getElementById('question').innerHTML =
+    'Click the <b>' + answer + '</b>!';
+}
+
+function check(choice){
+
+    if(choice===answer){
+        document.getElementById('result').innerHTML='✅ Correct!';
+        setTimeout(newQuestion,1000);
+    }else{
+        document.getElementById('result').innerHTML='❌ Try again!';
+    }
+}
+
+newQuestion();
+
+</script>
+
+</body>
+</html>
